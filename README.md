@@ -2,11 +2,18 @@
 
 A speed-math quiz game built with **two Arduino Uno boards** using **Finite State Machine (FSM)** design. Players choose arithmetic modes (`+`, `-`, `×`, `÷`) via pushbuttons, type answers over USB Serial against a live **7-segment countdown timer**, and progress through 5 escalating difficulty levels per mode.
 
-<!-- Uncomment after uploading extracted report images to docs/
-## Circuit & State Diagrams
+## Hardware & Diagrams
+
+### Prototype Setup
+![Prototype Hardware](docs/hardware.jpg)
+
+### Circuit Diagram (Tinkercad)
 ![Circuit Diagram](docs/circuit-diagram.png)
+*Note: The Tinkercad schematic shows `10 kΩ` pull-down resistors for `S1`–`S4`, while the final `senderv2.ino` uses internal `INPUT_PULLUP` (active-LOW). `SoftwareSerial` pins `10` (RX) and `11` (TX) are cross-connected (`TX` ↔ `RX`) with shared `GND`.*
+
+### State Diagram (20 States)
 ![State Diagram](docs/state-diagram.jpg)
--->
+*Note: In the hand-drawn diagram, the level label inside `×LV5` is written as `4`, while `senderv2.ino` (line 74) sets `LV = 5`.*
 
 ## Key Features
 - **4 Arithmetic Modes:** Select or switch between Addition (`+`), Subtraction (`-`), Division (`÷`), and Multiplication (`×`) using 4 pushbuttons configured with `INPUT_PULLUP`.
@@ -44,9 +51,10 @@ A speed-math quiz game built with **two Arduino Uno boards** using **Finite Stat
 - `senderv2.ino` — FSM game logic, question generation, button handling, and USB answer input (Board 1)
 - `output.ino` — `SoftwareSerial` receiver, Serial Monitor output relay, and 7-segment countdown timer (Board 2)
 - `FSM_Math_Game_Report.pdf` — Course report with circuit diagram, state diagram, and software design notes
+- `docs/` — Extracted images used in this README (`hardware.jpg`, `circuit-diagram.png`, `state-diagram.jpg`)
 
 ## Getting Started
-1. Wire both Arduino Uno boards, the 4 pushbuttons, the 7-segment display, the 220 Ω resistor, and the `SoftwareSerial` cross-connection (`TX` ↔ `RX` with shared `GND`) according to the circuit diagram in `FSM_Math_Game_Report.pdf`.
+1. Wire both Arduino Uno boards, the 4 pushbuttons, the 7-segment display, the 220 Ω resistor, and the `SoftwareSerial` cross-connection (`TX` ↔ `RX` with shared `GND`) according to the circuit diagram above and in `FSM_Math_Game_Report.pdf`.
 2. Upload `senderv2.ino` to Board 1 and `output.ino` to Board 2 via **Arduino IDE** (board: **Arduino Uno**).
 3. Open **two Serial Monitor windows**, both set to **`4800` baud**:
    - **Board 2 (`output.ino`):** View questions, level switches, `Correct!!` / `Game Over!!`, and final score.
